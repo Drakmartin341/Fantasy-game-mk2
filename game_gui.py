@@ -1,8 +1,5 @@
-"""Tkinter interface for Adventure Academy: The Catacombs of Myrannar.
+#Tkinter interface for Adventure Academy: The Catacombs of Myrannar.
 
-Run this file directly to preview the GUI with sample player data.
-In your game, import GameGUI and pass your existing Player object and callbacks.
-"""
 import tkinter as tk
 from tkinter import ttk
 from types import SimpleNamespace

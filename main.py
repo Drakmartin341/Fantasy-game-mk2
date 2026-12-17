@@ -55,7 +55,7 @@ def adv_merchant():
         print("\nItems for sale:\n")
         for item in LOOT:
             print(f"{item.name}: Description: {item.description}, Cost: {item.cost} gold pieces, Sell: {item.sell} gold pieces\n")
-    if user_input == "sell":
+    elif user_input == "sell":
         print("\nThe merchant says \"What would you like to sell?\" (type 'weapons', 'armor', or 'items')\n")  
 
     else:
@@ -101,7 +101,7 @@ def start_gui():
 
     gui.refresh_stats()
 
-    gui.mainloop()
+    root.mainloop()
 
 
 
@@ -124,7 +124,16 @@ def move_west(gui):
 
 
 def attack_enemy(gui):
-    gui.write_log("You prepare to attack.")
+    gui.write_log("An Orc attacks you!")
+
+    damage = 3
+
+    gui.player.hp = max(0, gui.player.hp - damage)
+
+    gui.write_log(f"You take {damage} points of damage!")
+
+    if gui.player.hp == 0:
+        gui.write_log("You have been defeated!")
 
 
 def cast_spell(gui):
@@ -145,22 +154,50 @@ def run_away(gui):
 
 ######################################## Main game functions and story progression ##############################
 def adventure_guild():
-    print("""\nYou step up to the registration desk of the adventurer's guild. all around you are grizzled veterans of the guild and
-     and various groups of younger advneturers. the air is thick with the smell of ale, blade oil, and the faint tingle of magic.
-    The Half-Orc woman behind the counter looks you up and down grins and says \"Welcome to the guild, what is your name Greeny?\"\n""")
+
+    print("""
+You step up to the registration desk of the
+Adventurer's Guild.
+
+All around you are grizzled veterans of the guild
+and various groups of younger adventurers.
+
+The air is thick with the smell of ale, blade oil,
+and the faint tingle of magic.
+
+The Half-Orc woman behind the counter looks you
+up and down, grins, and says:
+
+"Welcome to the guild! What is your name, Greeny?"
+    """)
+
     character.get_name()
 
-    print("\nAnd what specific skills and abilities do you bring to the guild? Are you a warrior, wizard, rogue, or cleric?\n")
+    print("""
+And what specific skills and abilities do you
+bring to the guild?
+
+Are you a Warrior, Wizard, Rogue, or Cleric?
+    """)
+
     character.get_archtype()
     character.display_stats()
 
-    user_input = input(" Now that you are registered, would you like to check out the merchant before you venture forth? (yes/no)\n").lower().strip()
+    user_input = input(
+        "\nWould you like to visit the merchant? (yes/no)\n"
+    ).lower().strip()
 
     if user_input == "yes":
         adv_merchant()
 
-        print("""\nThe half-Orc woman says: "Good luck on your adventure, and may the gods be with you!"\"\n""")
-        cata_entrance()
+    print("""
+The Half-Orc woman says:
+
+"Good luck on your adventure,
+and may the gods be with you!"
+    """)
+
+    cata_entrance()
 
 def cata_entrance():
     print("""\nAt the center of the guild hall is a raised stone dias with a wooden platform about 8 feet in diameter. the edge glows with runes
