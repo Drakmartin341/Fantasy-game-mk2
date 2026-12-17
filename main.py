@@ -1,5 +1,7 @@
 import random
+import tkinter as tk
 
+from game_gui import GameGUI
 from player import Player
 from archtype import warrior, wizard, rogue, cleric
 from copy import deepcopy
@@ -64,10 +66,84 @@ def adv_merchant():
             print("\nThe merchant says \"Thank you for your business, and good luck on your adventure!\"\n")
 
     
+################################################### GUI Creation ######################################
+
+def start_gui():
+
+    root = tk.Tk()
+
+    actions = {
+        "north": move_north,
+        "south": move_south,
+        "east": move_east,
+        "west": move_west,
+        "attack": attack_enemy,
+        "cast_spell": cast_spell,
+        "use_item": use_item,
+        "search": search_room,
+        "run_away": run_away
+    }
+
+    gui = GameGUI(root, character, actions)
+
+    gui.set_location(
+        "Guild Entrance",
+        """The platform slowly descends into the catacombs.
+
+        You step into a circular stone chamber. Embedded
+        in the walls are faintly glowing magical spheres.
+
+        There are four exits from this chamber:
+        North, South, East, and West.
+
+        A pile of old rags lies near the southern exit."""
+    )
+
+    gui.refresh_stats()
+
+    gui.mainloop()
 
 
 
+#########################################  GUI ACTION FUNCTIONS  ########################################
 
+def move_north(gui):
+    gui.write_log("You attempt to move North.")
+
+
+def move_south(gui):
+    gui.write_log("You attempt to move South.")
+
+
+def move_east(gui):
+    gui.write_log("You attempt to move East.")
+
+
+def move_west(gui):
+    gui.write_log("You attempt to move West.")
+
+
+def attack_enemy(gui):
+    gui.write_log("You prepare to attack.")
+
+
+def cast_spell(gui):
+    gui.write_log("You prepare to cast a spell.")
+
+
+def use_item(gui):
+    gui.write_log("You search through your backpack.")
+
+
+def search_room(gui):
+    gui.write_log("You carefully search the room.")
+
+
+def run_away(gui):
+    gui.write_log("You attempt to escape!")
+
+
+######################################## Main game functions and story progression ##############################
 def adventure_guild():
     print("""\nYou step up to the registration desk of the adventurer's guild. all around you are grizzled veterans of the guild and
      and various groups of younger advneturers. the air is thick with the smell of ale, blade oil, and the faint tingle of magic.
@@ -78,12 +154,21 @@ def adventure_guild():
     character.get_archtype()
     character.display_stats()
 
-    user_input = input(" Now that you are registered, would you like to check out the merchant before you venture forth? (yes/no)\n")
+    user_input = input(" Now that you are registered, would you like to check out the merchant before you venture forth? (yes/no)\n").lower().strip()
+
     if user_input == "yes":
         adv_merchant()
-    if user_input == "no":
-        print("\nThe half-Orc woman says \"Good luck on your adventure, and may the gods be with you!\"\n")
 
+        print("""\nThe half-Orc woman says: "Good luck on your adventure, and may the gods be with you!"\"\n""")
+        cata_entrance()
+
+def cata_entrance():
+    print("""\nAt the center of the guild hall is a raised stone dias with a wooden platform about 8 feet in diameter. the edge glows with runes
+                faint but powerful magic. You step up onto the platform and it slowly begins to desend into the catacombs\n""")
+    
+    input("\nPress ENTER to descend into the Catacombs.\n")
+
+    start_gui()
 
 
 
