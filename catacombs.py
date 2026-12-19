@@ -3,6 +3,8 @@ import random
 from inventory import LOOT, WEAPONS, ARMOR, Loot, Weapon, Armor, Item
 from player import Player
 from encounters import Monster, Encounter
+from copy import deepcopy
+
 
 class Room:
 
@@ -22,6 +24,7 @@ class Room:
         input("")
 
 
+
 guild_start = Room(
     name = "Guild Entrance", 
     description = "This is a circular chamber. embedded in"
@@ -33,6 +36,8 @@ guild_start = Room(
                  " near the Southern exit",
     search_area = "pile of rags",
     monsters=None, 
-    items= []
+    items= [deepcopy (LOOT ["copper coin"])
+            for _ in range (random.randint (2,10))
+    ]
       )
 

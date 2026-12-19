@@ -17,10 +17,22 @@ empty_bottle = Item("Empty Bottle", description="A small glass bottle that can b
 waterskin = Item("Waterskin", description="A container used to carry water.", cost=10, sell=5, special_effect="Can carry a significant amount of water")
 rations = Item("Rations", description="A small package of food that can sustain a person for a day.", cost=20, sell=10, special_effect="Restores health and stamina when consumed")
 save_scroll = Item("Save Scroll", description="A magical scroll that can be used to save your progress in the game.", cost=50, sell=25, special_effect="Allows the player to save their progress in the game")
+health_vial = Item("Vial of health", description = "a small vial of red liquid that smells bitter", cost=5, sell=2, special_effect = lambda player: player.heal(5))
+health_small_potion = Item("Small Health Potion", description = "A large vial of red liguid that smells bitter-sweet", cost=15, sell=5, special_effect = lambda player: player.heal(15))
+health_potion_greater = Item("Greater Health Potion", description = "A flask of red liquid that smells sweet", cost = 35, sell = 25, special_effect = lambda player: player.heal(25))
 
-
-
-
+ITEMS = [
+    lockpick,
+    torch,
+    rope,
+    empty_bottle,
+    waterskin,
+    rations,
+    save_scroll,
+    health_vial,
+    health_small_potion,
+    health_potion_greater
+]
 
 
 class Weapon:
@@ -36,7 +48,29 @@ staff = Weapon("Staff", damage=3, durability=10, cost=5, sell=3)
 mace = Weapon("Mace", damage=5, durability=10, cost=12, sell=6)
 long_sword = Weapon("Long Sword", damage=8, durability=10, cost=25, sell=15)
 dagger = Weapon("Dagger", damage=4, durability=10, cost=10, sell=6)
+rusty_dagger = Weapon("Rusty dagger", damage = 2, durability = 6, cost = 5, sell = 1)
 battleaxe = Weapon("Battle Axe", damage=10, durability=10, cost=30, sell=20)
+great_sword = Weapon("Two-handed sword", damage=15, durability= 10, cost=40, sell=30)
+
+
+class Nat_weapon:
+    def __init__ (self, name, damage):
+        self.name = name
+        self.damage = damage
+
+bite = Nat_weapon("Bite", damage = 5)
+claws = Nat_weapon("Claws", damage= 6)
+tentacle = Nat_weapon("Tentacle", damage = 8)
+tail = Nat_weapon("Tail", damage = 6)
+acid = Nat_weapon("acid", damage = 3)
+
+NAT_WEAPONS = [
+    bite,
+    claws,
+    tentacle,
+    tail,
+    acid
+]
 
 WEAPONS = [
     short_sword,
@@ -44,7 +78,8 @@ WEAPONS = [
     mace,
     long_sword,
     dagger,
-    battleaxe
+    battleaxe,
+    great_sword
 ]
 
 
@@ -92,7 +127,7 @@ gold_coin = Loot("Gold Coin", value=1)
 brass_figure = Loot("Brass Figure", value=10)
 Silver_figure = Loot("Silver Figure", value=50)
 gold_figure = Loot("Gold Figure", value=100)
-simple_naecklace = Loot("Simple Necklace", value= random.randint(1,10))
+simple_necklace = Loot("Simple Necklace", value= random.randint(1,10))
 silver_necklace = Loot("Silver Necklace", value= random.randint(5,15))
 gold_necklace = Loot("Gold Necklace", value=20)
 medium_gem = Loot("Medium Gem", value = random.randint(10, 50))
@@ -105,7 +140,7 @@ LOOT = [
     brass_figure,
     Silver_figure,
     gold_figure,
-    simple_naecklace,
+    simple_necklace,
     silver_necklace,
     gold_necklace,
     medium_gem

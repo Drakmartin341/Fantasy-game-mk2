@@ -1,5 +1,5 @@
 import random
-from player import Player
+
 
 class Wiz_spell:
     def __init__(self, name, level, description, effect, power, mp_cost):

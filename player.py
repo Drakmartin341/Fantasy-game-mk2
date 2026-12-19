@@ -276,43 +276,76 @@ class Player:
 
             print("\nYou do not have enough gold.")
 ###################### ROOM SEARCHING ########################
-    def search(self, room):
+
+
+
+###################### ITEM SYSTEM ###########################
+    def search(self, room, output=print):
+
         if room.searched:
-            print("\nYou have already searched this room.")
+            output("\nYou have already searched this room.")
             return
 
-        print(f"\nYou carefully search the {room.search_area}.")
+        if room.search_area is None:
+            output("\nThere is nothing to search.")
+            return
+
+        output (f"\nYou carefully search the {room.search_area}.")
 
         if room.items:
 
             for item in room.items:
-                print(f"You found a {item.name}!")
+                output (f"You found a {item.name}!")
                 self.items.append(item)
 
             room.items.clear()
 
         else:
-            print("You find nothing of value.")
+            output("You find nothing of value.")
 
         room.searched = True
 
+    def heal(self, amount, output=print):
+        if self.hp >= self.max_hp:
+            output("you are not in need of healing")
+            return False
+
+        old_hp = self.hp
+
+        self.hp = min(self.hp + amount, self.max_hp)
+        output(f"{self.name} recovers {self.hp - old_hp} HP!")
+
+        return True
+
+    def mana_recover(self, amount, output=print):
+        if self.mana >= self.max_mana:
+            output("your mana is full")
+            return False
+        old_mana = self.mana
+
+        self.mana = min(self.mana +amount, self.max_mana)
+        output(f"{self.name} recovers {self.mana - old_mana} of Mana!")
+        return True
+
+    def use_item(self, item, output=print):
+        if item not in self.items:
+            output("you do not posses this item")
+            return False
+
+        if isinstance(item, Item):
+            if item.special_effect is not None:
+                if item.special_effect(self):
+                    self.items.remove(item)
+                    output(f"you used {item.name}.")
+                    return True
+
+            else:
+                output(f"{item.special_effect}")
+
+        else:
+            output("this item cannot be consummed.")
+
+            return False
 
 
 
-
-
-#################### TEST CHARACTER ####################
-
-'''if __name__ == "__main__":
-
-    character = Player()
-
-    character.get_name()
-    character.get_archtype()
-    character.display_stats()
-
-    # Test the leveling system
-
-    character.gain_xp(100)
-    character.display_stats()
-'''
